@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Showroom de Carros — Premium</title>
+    <meta name="description" content="Showroom de Carros premium — galeria, serviços, financiamento, garantia, mapa e contacto.">
+    <style>
+         :root {
+            --bg: #0d1117;
+            --panel: #0f1316;
+            --accent: #38bdf8;
+            /* azul-claro */
+            --muted: #9aa3ad;
+            --glass: rgba(255, 255, 255, 0.03);
+            --radius: 12px;
+            --neon-shadow: 0 0 20px rgba(56, 189, 248, 0.18);
+        }
+        
+        * {
+            box-sizing: border-box
+        }
+        
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+        }
+        
+        body {
+            background: linear-gradient(180deg, var(--bg), #050608 92%);
+            color: #e6eef6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            scroll-behavior: smooth;
+        }
+        /* HEADER */
+        
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 90;
+            background: linear-gradient(90deg, #071028, #0b1726);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(6px);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 18px
+        }
+        
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px
+        }
+        
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+        
+        .brand h1 {
+            font-size: 20px;
+            color: var(--accent);
+            margin: 0;
+            text-shadow: var(--neon-shadow)
+        }
+        
+        nav a {
+            color: #dbeaf6;
+            text-decoration: none;
+            margin-left: 14px;
+            font-weight: 600;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: all .2s
+        }
+        
+        nav a:hover {
+            background: rgba(56, 189, 248, 0.1);
+            color: #000;
+            box-shadow: var(--neon-shadow)
+        }
+        /* HERO */
+        
+        .hero {
+            min-height: 64vh;
+            display: flex;
+            gap: 28px;
+            align-items: center;
+            padding: 48px 0
+        }
+        
+        .hero-left {
+            flex: 1
+        }
+        
+        .eyebrow {
+            color: var(--muted);
+            font-weight: 700;
+            letter-spacing: 1px
+        }
+        
+        h2 {
+            font-size: 40px;
+            color: #fff;
+            margin: 10px 0;
+            text-shadow: 0 4px 28px rgba(0, 0, 0, 0.6)
+        }
+        
+        p.lead {
+            color: var(--muted);
+            max-width: 50ch
+        }
+        
+        .cta-row {
+            display: flex;
+            gap: 12px;
+            margin-top: 18px
+        }
+        
+        .btn {
+            background: var(--accent);
+            color: #021019;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 6px 30px rgba(56, 189, 248, 0.15), 0 0 18px rgba(56, 189, 248, 0.06);
+            transition: transform .18s, box-shadow .18s;
+        }
+        
+        .btn.ghost {
+            background: transparent;
+            border: 1px solid rgba(56, 189, 248, 0.12);
+            color: var(--accent);
+            font-weight: 700
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(56, 189, 248, 0.18)
+        }
+        /* PANEL (search/contact quick) */
+        
+        .panel {
+            width: 380px;
+            padding: 18px;
+            border-radius: 14px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            box-shadow: var(--neon-shadow);
+        }
+        
+        .search {
+            display: flex;
+            gap: 8px
+        }
+        
+        .search input {
+            flex: 1;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            background: transparent;
+            color: #fff
+        }
+        
+        .chips {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+            flex-wrap: wrap
+        }
+        
+        .chip {
+            padding: 8px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            cursor: pointer;
+            color: var(--muted)
+        }
+        
+        .chip.active {
+            border-color: var(--accent);
+            box-shadow: 0 6px 24px rgba(56, 189, 248, 0.06);
+            color: var(--accent)
+        }
+        /* GRID / CARDS */
+        
+        .section {
+            padding: 48px 20px
+        }
+        
+        .section h2 {
+            color: var(--accent);
+            text-align: center;
+            margin-bottom: 24px
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px
+        }
+        
+        .card {
+            background: var(--panel);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6)
+        }
+        
+        .media {
+            height: 170px;
+            background: #060709;
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+        
+        .media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block
+        }
+        
+        .meta {
+            padding: 16px
+        }
+        
+        .meta h3 {
+            margin: 0;
+            color: var(--accent)
+        }
+        
+        .meta p {
+            color: var(--muted);
+            margin-top: 8px
+        }
+        
+        .specs {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+            flex-wrap: wrap
+        }
+        
+        .spec {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 6px 10px;
+            border-radius: 10px;
+            font-size: 13px;
+            color: var(--muted)
+        }
+        /* GALLERY */
+        
+        .gallery-wrap {
+            max-width: 1100px;
+            margin: 24px auto;
+            position: relative
+        }
+        
+        .slider {
+            overflow: hidden;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6)
+        }
+        
+        .slides {
+            display: flex;
+            gap: 0;
+            transition: transform .6s cubic-bezier(.2, .9, .3, 1)
+        }
+        
+        .slides img {
+            width: 1000px;
+            height: 520px;
+            object-fit: cover
+        }
+        
+        .gallery-controls {
+            position: absolute;
+            left: 12px;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            justify-content: space-between;
+            pointer-events: none
+        }
+        
+        .gallery-controls button {
+            pointer-events: auto;
+            background: rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            color: #fff;
+            padding: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            backdrop-filter: blur(4px)
+        }
+        
+        .gallery-controls button:hover {
+            background: var(--accent);
+            color: #021019;
+            box-shadow: var(--neon-shadow)
+        }
+        /* Gallery small bullets */
+        
+        .bullets {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 12px
+        }
+        
+        .bullet {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            cursor: pointer
+        }
+        
+        .bullet.active {
+            background: var(--accent);
+            box-shadow: var(--neon-shadow)
+        }
+        /* HUB (improved clickable style) */
+        
+        .hub {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+            margin-top: 18px
+        }
+        
+        .hub-item {
+            padding: 18px;
+            border-radius: 12px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), rgba(255, 255, 255, 0.007));
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            cursor: pointer;
+            transition: transform .18s, box-shadow .18s
+        }
+        
+        .hub-item:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 40px rgba(56, 189, 248, 0.08)
+        }
+        
+        .hub-item h3 {
+            color: var(--accent);
+            margin: 0;
+            font-size: 22px
+        }
+        
+        .hub-item p {
+            color: var(--muted);
+            margin-top: 8px
+        }
+        /* Partners/logos */
+        
+        .partners {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 14px
+        }
+        
+        .partner {
+            padding: 10px 14px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            color: var(--muted);
+            font-weight: 700
+        }
+        /* Testimonials */
+        
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin-top: 18px
+        }
+        
+        .testimonial {
+            padding: 14px;
+            border-radius: 12px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), rgba(255, 255, 255, 0.007));
+            border: 1px solid rgba(255, 255, 255, 0.02)
+        }
+        
+        .testimonial p {
+            color: #e5f4ff;
+            margin: 0
+        }
+        /* FAQ */
+        
+        .faq {
+            max-width: 900px;
+            margin: 10px auto
+        }
+        
+        .faq-item {
+            border-radius: 10px;
+            padding: 14px;
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            margin-bottom: 10px
+        }
+        
+        .faq-item h4 {
+            margin: 0;
+            color: var(--accent);
+            cursor: pointer
+        }
+        
+        .faq-item p {
+            margin-top: 8px;
+            color: var(--muted);
+            display: none
+        }
+        /* MAP */
+        
+        .map-wrap {
+            max-width: 1100px;
+            margin: 22px auto;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.03)
+        }
+        /* footer + top button */
+        
+        footer {
+            padding: 28px 0;
+            text-align: center;
+            color: var(--muted);
+            border-top: 1px solid rgba(255, 255, 255, 0.02)
+        }
+        
+        #topBtn {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            background: var(--accent);
+            color: #021019;
+            border: none;
+            padding: 12px;
+            border-radius: 999px;
+            box-shadow: var(--neon-shadow);
+            cursor: pointer;
+            display: none
+        }
+        /* responsive */
+        
+        @media (max-width:1080px) {
+            .slides img {
+                width: 900px;
+                height: 420px
+            }
+            .panel {
+                width: 320px
+            }
+        }
+        
+        @media (max-width:820px) {
+            .hero {
+                flex-direction: column
+            }
+            .panel {
+                width: 100%
+            }
+            .slides img {
+                width: 100%;
+                height: 320px
+            }
+            .gallery-wrap {
+                padding: 0 12px
+            }
+        }
+        
+        @media (max-width:520px) {
+            h2 {
+                font-size: 26px
+            }
+            .slides img {
+                height: 260px
+            }
+            nav a {
+                margin-left: 8px;
+                padding: 6px 8px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container nav">
+            <div class="brand">
+                <svg width="44" height="44" viewBox="0 0 24 24" style="margin-right:8px;filter:drop-shadow(0 8px 20px rgba(56,189,248,0.06))">
+          <path d="M12 2L2 7v10l10 5 10-5V7L12 2z" fill="url(#g)"></path>
+          <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#1e3a8a"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs>
+        </svg>
+                <h1>Showroom de Carros</h1>
+            </div>
+            <nav aria-label="Main nav">
+                <a href="#home">Início</a>
+                <a href="#carros">Carros</a>
+                <a href="#galeria">Galeria</a>
+                <a href="#hub">Hub</a>
+                <a href="#contato">Contato</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- HERO -->
+        <section id="home" class="hero" style="background:url('https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat">
+            <div class="hero-left">
+                <div class="eyebrow">Showroom Premium</div>
+                <h2>Carros Premium à sua espera — Tecnologia & Confiança</h2>
+                <p class="lead">Veja, compare e agende um test drive totalmente personalizado. Financiamento, garantia e serviço pós-venda disponíveis.</p>
+                <div class="cta-row">
+                    <button class="btn" id="openGalleryBtn">Ver Galeria</button>
+                    <button class="btn ghost" id="scrollCars">Ver Stock</button>
+                </div>
+
+                <div class="hub" style="margin-top:20px">
+                    <div class="hub-item" onclick="alert('Temos 54 modelos em stock')">
+                        <h3 id="hubCount1">0</h3>
+                        <p>Modelos</p>
+                    </div>
+                    <div class="hub-item" onclick="alert('Mais de 1200 clientes satisfeitos')">
+                        <h3 id="hubCount2">0</h3>
+                        <p>Clientes</p>
+                    </div>
+                    <div class="hub-item" onclick="alert('Trabalhamos com as melhores marcas')">
+                        <h3 id="hubCount3">0</h3>
+                        <p>Marcas</p>
+                    </div>
+                    <div class="hub-item" onclick="alert('15 anos de experiência')">
+                        <h3 id="hubCount4">0</h3>
+                        <p>Anos</p>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="panel" aria-label="Painel de pesquisa">
+                <div style="font-weight:800;color:var(--accent);margin-bottom:8px">Encontre o seu próximo carro</div>
+                <div class="search">
+                    <input id="searchInput" placeholder="Pesquisar por modelo, marca ou ano" />
+                    <button class="btn" id="searchBtn">OK</button>
+                </div>
+
+                <div class="chips" style="margin-top:12px">
+                    <div class="chip active" data-filter="all">Todos</div>
+                    <div class="chip" data-filter="sport">Desportivo</div>
+                    <div class="chip" data-filter="luxury">Luxo</div>
+                    <div class="chip" data-filter="suv">SUV</div>
+                </div>
+
+                <div style="margin-top:14px;color:var(--muted);font-size:14px">
+                    <div style="font-weight:700">Contacto Rápido</div>
+                    <div style="display:flex;gap:8px;margin-top:6px">
+                        <div style="flex:1">
+                            <div style="font-weight:700">Email</div>
+                            <div style="color:var(--muted);font-size:13px">contato@showroom.pt</div>
+                        </div>
+                        <div style="flex:1;text-align:right">
+                            <div style="font-weight:700">Tel</div>
+                            <div style="color:var(--muted);font-size:13px">+351 912 345 678</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top:14px">
+                    <div style="font-weight:700;color:var(--muted);font-size:13px">Localização</div>
+                    <div style="margin-top:6px">Lisboa — Agende a sua visita</div>
+                </div>
+            </aside>
+        </section>
+
+        <!-- STOCK -->
+        <section id="carros" class="section">
+            <h2>Nosso Stock</h2>
+            <div class="grid" id="carsGrid">
+                <!-- Range Rover (imagem que pediste) -->
+                <article class="card" data-category="suv" data-name="Range Rover Sport">
+                    <div class="media"><img src="https://cdn.aquelamaquina.pt/images/2024-08/img_944x629$2024_08_08_16_10_54_237441.jpg" alt="Range Rover Sport"></div>
+                    <div class="meta">
+                        <h3>Range Rover Sport</h3>
+                        <p>Luxo, conforto e performance num SUV premium.</p>
+                        <div class="specs"><span class="spec">400 CV</span><span class="spec">4x4</span><span class="spec">Conforto</span></div>
+                    </div>
+                </article>
+
+                <!-- Mercedes AMG GT (imagem que pediste) -->
+                <article class="card" data-category="sport" data-name="Mercedes AMG GT">
+                    <div class="media"><img src="https://res.cloudinary.com/unix-center/image/upload/c_limit,dpr_3.0,f_auto,fl_progressive,g_center,h_580,q_75,w_906/l9y8pkyd0ihn5fh4g1y8.jpg" alt="Mercedes AMG GT"></div>
+                    <div class="meta">
+                        <h3>Mercedes AMG GT</h3>
+                        <p>Elegância e potência combinadas num desportivo de alto desempenho.</p>
+                        <div class="specs"><span class="spec">510 CV</span><span class="spec">Tração traseira</span><span class="spec">Automático</span></div>
+                    </div>
+                </article>
+
+                <!-- BMW M4 -->
+                <article class="card" data-category="luxury" data-name="BMW M4">
+                    <div class="media"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80" alt="BMW M4"></div>
+                    <div class="meta">
+                        <h3>BMW M4</h3>
+                        <p>Performance e tecnologia de topo para condutores exigentes.</p>
+                        <div class="specs"><span class="spec">480 CV</span><span class="spec">0-100 km/h: 4.1s</span></div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- GALERIA -->
+        <section id="galeria" class="section">
+            <h2>Galeria de Fotos</h2>
+            <div class="gallery-wrap">
+                <div class="slider" aria-hidden="false">
+                    <div class="slides" id="slidesRow">
+                        <!-- as imagens que combinámos + a nova -->
+                        <img src="https://nxboats.com.br/wp-content/uploads/2023/11/marcas-de-carros-de-luxo-ferrari.jpg" alt="Ferrari">
+                        <img src="https://nxboats.com.br/wp-content/uploads/2023/11/marcas-de-carros-de-luxo-jaguar.jpg" alt="Jaguar">
+                        <img src="https://nxboats.com.br/wp-content/uploads/2023/11/marcas-de-carros-de-luxo-bugatti.jpg" alt="Bugatti">
+                        <img src="https://www.choosethemoon.com/images/anuncios/porsche-panamera-30-diesel-edition.jpg" alt="Porsche Panamera">
+                        <img src="https://www.infomoney.com.br/wp-content/uploads/2020/05/IMAGEM_3.jpg?w=1280&quality=70&strip=all" alt="Carro de Luxo">
+                    </div>
+                </div>
+
+                <div class="gallery-controls" aria-hidden="false">
+                    <button id="prevSlide" aria-label="Anterior">◀</button>
+                    <button id="nextSlide" aria-label="Próximo">▶</button>
+                </div>
+
+                <div class="bullets" id="bulletsRow" aria-hidden="false"></div>
+            </div>
+        </section>
+
+        <!-- SERVIÇOS -->
+        <section id="servicos" class="section">
+            <h2>Serviços</h2>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px">
+                <div class="card" style="padding:18px">
+                    <h3 style="color:var(--accent)">Financiamento Personalizado</h3>
+                    <p style="color:var(--muted)">Ajudamos a encontrar a melhor solução de crédito e leasing, com simulações rápidas e sem compromisso.</p>
+                    <ul style="color:var(--muted);margin-top:8px">
+                        <li>Planos de financiamento até 84 meses</li>
+                        <li>Entrada flexível</li>
+                        <li>Taxas competitivas e aprovação rápida</li>
+                    </ul>
+                </div>
+                <div class="card" style="padding:18px">
+                    <h3 style="color:var(--accent)">Garantia & Inspeção</h3>
+                    <p style="color:var(--muted)">Todos os veículos passam por inspeção completa. Oferecemos garantias adaptadas ao veículo.</p>
+                    <ul style="color:var(--muted);margin-top:8px">
+                        <li>Inspeção multi-ponto</li>
+                        <li>Garantia opcional até 24 meses</li>
+                        <li>Assistência em viagem</li>
+                    </ul>
+                </div>
+                <div class="card" style="padding:18px">
+                    <h3 style="color:var(--accent)">Manutenção Premium</h3>
+                    <p style="color:var(--muted)">Serviço oficial de manutenção e preparação, com peças de qualidade e técnicos certificados.</p>
+                    <ul style="color:var(--muted);margin-top:8px">
+                        <li>Revisões periódicas</li>
+                        <li>Serviços de tuning e preparação</li>
+                        <li>Diagnóstico eletrónico</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- HUB + PARCEIROS -->
+        <section id="hub" class="section">
+            <h2>Hub Tecnológica</h2>
+            <div class="hub">
+                <div class="hub-item">
+                    <h3 id="count1">0</h3>
+                    <p>Carros em Stock</p>
+                </div>
+                <div class="hub-item">
+                    <h3 id="count2">0</h3>
+                    <p>Clientes Satisfeitos</p>
+                </div>
+                <div class="hub-item">
+                    <h3 id="count3">0</h3>
+                    <p>Marcas Premium</p>
+                </div>
+                <div class="hub-item">
+                    <h3 id="count4">0</h3>
+                    <p>Anos de Experiência</p>
+                </div>
+            </div>
+
+            <div class="partners" aria-label="Parceiros">
+                <div class="partner">Audi</div>
+                <div class="partner">Mercedes</div>
+                <div class="partner">BMW</div>
+                <div class="partner">Ferrari</div>
+                <div class="partner">Porsche</div>
+            </div>
+        </section>
+
+        <!-- TESTEMUNHOS -->
+        <section id="testemunhos" class="section">
+            <h2>O que dizem os nossos clientes</h2>
+            <div class="testimonials">
+                <div class="testimonial">
+                    <p>"Atendimento profissional, transparência e o carro estava impecável. Recomendo!"<br><strong style="color:var(--muted)">— João P., Lisboa</strong></p>
+                </div>
+                <div class="testimonial">
+                    <p>"Processo de compra rápido e assistência excelente. Equipa muito competente."<br><strong style="color:var(--muted)">— Inês R., Porto</strong></p>
+                </div>
+                <div class="testimonial">
+                    <p>"Garantia, revisão e serviço pós-venda excelentes. Volto a comprar aqui sem dúvida."<br><strong style="color:var(--muted)">— Ricardo S., Cascais</strong></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section id="faq" class="section">
+            <h2>Perguntas Frequentes</h2>
+            <div class="faq">
+                <div class="faq-item">
+                    <h4>P: Oferecem financiamento?</h4>
+                    <p>R: Sim — trabalhamos com diversas instituições para oferecer soluções de financiamento e leasing competitivas.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>P: Há garantia nos veículos?</h4>
+                    <p>R: Sim — todos os veículos passam por inspeção e oferecemos garantia opcional até 24 meses, consoante o modelo.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>P: Posso agendar um test drive?</h4>
+                    <p>R: Claro — utilize o formulário de contacto ou ligue para o número disponível no rodapé para agendar uma visita.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- MAPA -->
+        <section class="section">
+            <h2>Visite-nos em Lisboa</h2>
+            <div class="map-wrap">
+                <!-- Google Maps embed centrado em Lisboa (ex.: Praça do Comércio) -->
+                <iframe title="Mapa do Showroom em Lisboa" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3114.959616746656!2d-9.139337684651705!3d38.70775087958857!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd19331f6a6d2b0b%3A0x1f8d9e7a6a8b1a8f!2sPra%C3%A7a%20do%20Com%C3%A9rcio!5e0!3m2!1spt-PT!2spt!4v1690000000000"
+                    width="100%" height="420" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </section>
+
+        <!-- CONTACTO -->
+        <section id="contato" class="section">
+            <h2>Contacto</h2>
+            <p style="color:var(--muted);text-align:center;max-width:900px;margin:0 auto">Prefere falar connosco diretamente? Utilize o formulário, ligue-nos ou visite-nos em Lisboa.</p>
+            <form id="contactForm" style="max-width:760px;margin:18px auto;display:grid;gap:12px">
+                <input name="name" placeholder="Nome" required style="padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:#fff">
+                <input type="email" name="email" placeholder="Email" required style="padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:#fff">
+                <textarea name="message" rows="5" placeholder="Mensagem" required style="padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:#fff"></textarea>
+                <div style="display:flex;gap:10px;justify-content:center">
+                    <button class="btn" type="submit">Enviar Mensagem</button>
+                    <button type="button" class="btn ghost" onclick="alert('A equipa irá contactar para agendar o seu pedido')">Agendar Contacto</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+            <div>&copy; 2025 Showroom de Carros — Todos os direitos reservados.</div>
+            <div style="color:var(--muted)">Rua Exemplo 123, Lisboa • contato@showroom.pt • +351 912 345 678</div>
+        </div>
+    </footer>
+
+    <button id="topBtn" aria-label="Voltar ao topo">↑</button>
+
+    <script>
+        // ====== Gallery: auto-play + manual controls + bullets ======
+        (function() {
+            const slidesRow = document.getElementById('slidesRow');
+            const slides = Array.from(slidesRow.children);
+            const total = slides.length;
+            const bulletsRow = document.getElementById('bulletsRow');
+            let idx = 0;
+            let width = slides[0].naturalWidth || slides[0].clientWidth || 1000;
+
+            // create bullets
+            slides.forEach((_, i) => {
+                const b = document.createElement('div');
+                b.className = 'bullet' + (i === 0 ? ' active' : '');
+                b.dataset.index = i;
+                b.addEventListener('click', () => {
+                    goTo(i);
+                    resetAuto();
+                });
+                bulletsRow.appendChild(b);
+            });
+
+            function update() {
+                const offset = idx * slides[0].clientWidth;
+                slidesRow.style.transform = `translateX(-${offset}px)`;
+                // bullets
+                document.querySelectorAll('.bullet').forEach((b, i) => b.classList.toggle('active', i === idx));
+            }
+
+            function next() {
+                idx = (idx + 1) % total;
+                update();
+            }
+
+            function prev() {
+                idx = (idx - 1 + total) % total;
+                update();
+            }
+
+            function goTo(i) {
+                idx = i % total;
+                update();
+            }
+
+            document.getElementById('nextSlide').addEventListener('click', () => {
+                next();
+                resetAuto();
+            });
+            document.getElementById('prevSlide').addEventListener('click', () => {
+                prev();
+                resetAuto();
+            });
+
+            // autoplay
+            let timer = setInterval(next, 3500);
+
+            function resetAuto() {
+                clearInterval(timer);
+                timer = setInterval(next, 3500);
+            }
+
+            // responsive recalc on resize
+            window.addEventListener('resize', update);
+
+            // expose small functions if needed
+            window.galleryNext = next;
+            window.galleryPrev = prev;
+            window.galleryGoTo = goTo;
+
+            // initial update
+            update();
+        })();
+
+        // ====== Hub + small counters animation ======
+        function animateValue(id, start, end, duration) {
+            const el = document.getElementById(id);
+            let startTime = null;
+
+            function step(ts) {
+                if (!startTime) startTime = ts;
+                const progress = Math.min((ts - startTime) / duration, 1);
+                el.textContent = Math.floor(progress * (end - start) + start);
+                if (progress < 1) requestAnimationFrame(step);
+            }
+            requestAnimationFrame(step);
+        }
+        window.addEventListener('load', () => {
+            animateValue('hubCount1', 0, 54, 1200);
+            animateValue('hubCount2', 0, 1200, 1400);
+            animateValue('hubCount3', 0, 18, 1000);
+            animateValue('hubCount4', 0, 15, 1000);
+            animateValue('count1', 0, 54, 1200);
+            animateValue('count2', 0, 1200, 1400);
+            animateValue('count3', 0, 18, 1000);
+            animateValue('count4', 0, 15, 1000);
+        });
+
+        // ====== Search & Filters (PT-PT) ======
+        const chips = document.querySelectorAll('.chip');
+        const carsGrid = document.getElementById('carsGrid');
+        chips.forEach(ch => {
+            ch.addEventListener('click', () => {
+                chips.forEach(c => c.classList.remove('active'));
+                ch.classList.add('active');
+                const f = ch.dataset.filter;
+                filterCars(f);
+            });
+        });
+        document.getElementById('searchBtn').addEventListener('click', () => {
+            const q = document.getElementById('searchInput').value.trim().toLowerCase();
+            filterByText(q);
+        });
+
+        function filterCars(cat) {
+            const cards = carsGrid.querySelectorAll('.card');
+            cards.forEach(card => {
+                if (cat === 'all' || card.dataset.category === cat) card.style.display = 'block';
+                else card.style.display = 'none';
+            });
+        }
+
+        function filterByText(q) {
+            const cards = carsGrid.querySelectorAll('.card');
+            if (!q) {
+                cards.forEach(c => c.style.display = 'block');
+                return;
+            }
+            cards.forEach(card => card.style.display = card.dataset.name.toLowerCase().includes(q) ? 'block' : 'none');
+        }
+
+        // ====== FAQ toggle PT-PT ======
+        document.querySelectorAll('.faq-item h4').forEach(h => {
+            h.addEventListener('click', () => {
+                const p = h.nextElementSibling;
+                p.style.display = p.style.display === 'block' ? 'none' : 'block';
+            });
+        });
+
+        // ====== Contact form (simulado) ======
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Mensagem enviada. Obrigado! Iremos responder em breve.');
+            this.reset();
+        });
+
+        // ====== Voltar ao topo ======
+        const topBtn = document.getElementById('topBtn');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) topBtn.style.display = 'block';
+            else topBtn.style.display = 'none';
+        });
+        topBtn.addEventListener('click', () => window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        }));
+
+        // ====== hero quick buttons ======
+        document.getElementById('openGalleryBtn').addEventListener('click', () => document.getElementById('galeria').scrollIntoView({
+            behavior: 'smooth'
+        }));
+        document.getElementById('scrollCars').addEventListener('click', () => document.getElementById('carros').scrollIntoView({
+            behavior: 'smooth'
+        }));
+
+        // Accessibility: keyboard gallery controls
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') window.galleryNext && window.galleryNext();
+            if (e.key === 'ArrowLeft') window.galleryPrev && window.galleryPrev();
+        });
+
+        // small utility to ensure slides initial transform after images load
+        window.addEventListener('load', () => {
+            const evt = new Event('resize');
+            window.dispatchEvent(evt);
+        });
+    </script>
+</body>
+
+</html>
